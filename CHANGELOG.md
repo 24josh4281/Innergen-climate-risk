@@ -5,6 +5,25 @@ Format: `[YYYY-MM-DD] TYPE: description`
 
 ---
 
+## [2026-12-12] — Phase H 구현: SSP별 10년 단위 종합 보고서
+
+- 스크립트: `interpret_H_decadal_report.py` (2026-04-08 계획분 구현)
+- 출력: `site_output/H_SSP별_10년_종합보고서.xlsx` — 23개 시트
+  (표지_요약 · SSP×시점 16개 · 원본데이터 CMIP6/ETCCDI/PhyRisk/CLIMADA · 해석_방법론 · 데이터출처)
+- 입력: 저장소 안의 사전계산 데이터만 사용 (`api/data/etccdi_sites.csv`, `cmip6_sites.csv`,
+  `physrisk_sites.csv`, `api/thresholds.json`) — 로컬 B: 드라이브 없이 실행 가능
+- 동인 12개: ETCCDI 11개(TXx·SU·TR·WSDI·WBGT·Rx1day·Rx5day·R95p·SDII·CDD·CWD) + CMIP6 sfcWind
+- 시점: 2020s=2015-2024, 2030=2025-2034, 2050=2045-2054. 2040은 해당 기간이 없어 선형 보간(0.5:0.5)
+- 계획과 다른 점
+  - CLIMADA 추출값은 저장소에 없어 수치 미수록(시트에 사유 기재)
+  - `cmip6_sites.csv`의 tasmax는 서울 기준 25.7~31.3°C로 연평균 일최고기온 정의와 맞지 않아 제외 (집계 정의 확인 필요)
+  - 대응조치의 비용 규모는 자산·매출 입력이 필요해 산정하지 않음(OUTPUT4 파이프라인 사용)
+  - PNG 인포그래픽은 만들지 않음
+- 결과(복합 RAG, 14개 사업장): RED는 마카티 1곳뿐 — 2040년 4개 SSP 모두, 2050년 SSP2-4.5·3-7.0·5-8.5.
+  SSP1-2.6에서는 2030·2040 RED, 2050 AMBER(2.42)로 경계값(2.5) 근처를 오간다. 2050년 AMBER 6~7곳
+
+---
+
 ## [2026-04-10] — 전체 38개 기후 동인 통합 (8개 소스 완전 통합)
 
 ### 개요

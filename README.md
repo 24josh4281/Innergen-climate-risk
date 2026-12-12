@@ -254,6 +254,7 @@ physrisk-lib==1.7.1
 |----------|------|------|
 | `calc_multisource_risks.py` | ★ 멀티소스 통합 — 위도경도 입력 → 5종 Excel | OCI_*_Only.xlsx + OCI_Weighted_Composite.xlsx |
 | `calc_all_climate_risks.py` | 12동인 × 4SSP × 9연도 전체 분석 | OCI_AllRisks_SSP_2100_v2.xlsx |
+| `interpret_H_decadal_report.py` | Phase H — 4SSP × 2020s/2030/2040/2050 사업장별 위험·대응·출처 (저장소 데이터만 사용) | site_output/H_SSP별_10년_종합보고서.xlsx |
 
 ### 데이터 다운로드
 
